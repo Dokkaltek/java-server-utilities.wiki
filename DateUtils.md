@@ -78,7 +78,7 @@ Date date = DateUtils.createDate(2025, 8, 4);
 Date fulldate = DateUtils.create(2025, 8, 4, 5, 20, 11, 321);
 ```
 
-### Convert a date to a string
+### Format date
 
 There are a few methods to output a date as a string in various formats:
 
