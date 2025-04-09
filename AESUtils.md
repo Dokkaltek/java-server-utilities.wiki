@@ -72,8 +72,21 @@ SecretKey key = AESUtils.generateAESKey(AESKeyBits.KEY_256);
 IvParameterSpec iv = AESUtils.generateIv();
 
 // Encrypt the string and decrypt it
-String encryptedMessage = AESUtils.encryptToAESWithCBC(SAMPLE_MESSAGE, key, iv);
+String encryptedMessage = AESUtils.encryptToAESWithCBC(sampleString, key, iv);
 String decryptedMessage = AESUtils.decryptAESWithCBC(encryptedMessage, key, iv);
+```
+
+### Bytes
+
+``` java
+// AES CBC (AES/CBC/PKCS5PADDING)
+byte[] sampleBytes = "Your content here".getBytes(StandardCharsets.UTF_8);
+SecretKey key = AESUtils.generateAESKey(AESKeyBits.KEY_256);
+IvParameterSpec iv = AESUtils.generateIv();
+
+// Encrypt the string and decrypt it
+byte[] encryptedBytes = AESUtils.encryptBytesToAESWithCBC(sampleBytes, key, iv);
+byte[] decryptedBytes = AESUtils.decryptAESBytesWithCBC(encryptedBytes, key, iv);
 ```
 
 ### Objects
@@ -105,6 +118,8 @@ File decryptedFile = new File("decrypted-file.bin");
 AESUtils.decryptAESFileWithCBC(encryptedFile, decryptedFile, key, iv);
 ```
 
+<br>
+
 ## GCM encryption and decryption
 
 ### Strings
@@ -118,6 +133,19 @@ GCMParameterSpec iv = AESUtils.generateIvForGCM();
 // Encrypt and decrypt the string
 String encryptedMessage = AESUtils.encryptToAESWithGCM(sampleString, key, iv);
 String decryptedMessage = AESUtils.decryptAESWithGCM(encryptedMessage, key, iv);
+```
+
+### Bytes
+
+``` java
+// AES GCM (AES/GCM/NoPadding)
+byte[] sampleBytes = "Your content here".getBytes(StandardCharsets.UTF_8);
+SecretKey key = AESUtils.generateAESKey(AESKeyBits.KEY_256);
+GCMParameterSpec iv = AESUtils.generateIvForGCM();
+
+// Encrypt the string and decrypt it
+byte[] encryptedBytes = AESUtils.encryptBytesToAESWithGCM(sampleBytes, key, iv);
+byte[] decryptedBytes = AESUtils.decryptAESBytesWithGCM(encryptedBytes, key, iv);
 ```
 
 ### Objects
