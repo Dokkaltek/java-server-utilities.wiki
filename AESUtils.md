@@ -176,3 +176,35 @@ AESUtils.encryptFileToAESWithGCM(rawUnencryptedFile, encryptedFile, key, iv);
 File decryptedFile = new File("decrypted-file.bin");
 AESUtils.decryptAESFileWithGCM(encryptedFile, decryptedFile, key, iv);
 ```
+
+<br>
+
+## Custom AES algorithm
+
+You can also use any other AES algorithm using the methods for it:
+
+### Strings
+
+``` java
+// AES with given algorithm
+String sampleString = "Your message here";
+SecretKey key = AESUtils.generateAESKey(AESKeyBits.KEY_256);
+GCMParameterSpec iv = AESUtils.generateIvForGCM();
+
+// Encrypt and decrypt the string
+String encryptedMessage = AESUtils.encryptToAESWithAlgorithm("AES/GCM/NoPadding", sampleString, key, iv);
+String decryptedMessage = AESUtils.decryptAESWithAlgorithm("AES/GCM/NoPadding", encryptedMessage, key, iv);
+```
+
+### Bytes
+
+``` java
+// AES with given algorithm
+byte[] sampleBytes = "Your content here".getBytes(StandardCharsets.UTF_8);
+SecretKey key = AESUtils.generateAESKey(AESKeyBits.KEY_256);
+GCMParameterSpec iv = AESUtils.generateIvForGCM();
+
+// Encrypt the string and decrypt it
+byte[] encryptedBytes = AESUtils.encryptBytesToAESWithAlgorithm("AES/GCM/NoPadding", sampleBytes, key, iv);
+byte[] decryptedBytes = AESUtils.decryptAESBytesWithAlgorithm("AES/GCM/NoPadding", encryptedBytes, key, iv);
+```
