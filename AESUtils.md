@@ -63,7 +63,7 @@ IvParameterSpec iv = AESUtils.generateIvForGCM(ivInput);
 
 The default CBC implementation of the utils is `AES/CBC/PKCS5PADDING`, which is mostly provided for old applications, otherwise you should be using GCM.
 
-String encryption and decryption:
+### String encryption and decryption
 
 ``` java
 // AES CBC (AES/CBC/PKCS5PADDING)
@@ -76,7 +76,7 @@ String encryptedMessage = AESUtils.encryptToAESWithCBC(SAMPLE_MESSAGE, key, iv);
 String decryptedMessage = AESUtils.decryptAESWithCBC(encryptedMessage, key, iv);
 ```
 
-Object encryption and decryption:
+### Object encryption and decryption
 
 ``` java
 SecretKey key = generateAESKey(AESKeyBits.KEY_256);
@@ -89,7 +89,7 @@ SealedObject encryptedObj = AESUtils.encryptObjectToAESWithCBC(sampleEntry, key,
 SamplePojo decryptedObject = AESUtils.decryptAESObjectWithCBC(encryptedObj, key, iv);
 ```
 
-File encryption and decryption:
+### File encryption and decryption
 
 ``` java
 File rawUnencryptedFile = new File("some-file.bin");
@@ -107,7 +107,7 @@ AESUtils.decryptAESFileWithCBC(encryptedFile, decryptedFile, key, iv);
 
 ## GCM encryption and decryption
 
-String encryption and decryption:
+### String encryption and decryption
 
 ``` java
 // AES GCM (AES/GCM/NoPadding)
@@ -120,7 +120,7 @@ String encryptedMessage = AESUtils.encryptToAESWithGCM(sampleString, key, iv);
 String decryptedMessage = AESUtils.decryptAESWithGCM(encryptedMessage, key, iv);
 ```
 
-Object encryption and decryption:
+### Object encryption and decryption
 
 ``` java
 SecretKey key = generateAESKey(AESKeyBits.KEY_256);
@@ -132,6 +132,8 @@ sampleEntry.setName("test");
 SealedObject encryptedObj = AESUtils.encryptObjectToAESWithGCM(sampleEntry, key, iv);
 SamplePojo decryptedObject = AESUtils.decryptAESObjectWithGCM(encryptedObj, key, iv);
 ```
+
+### File encryption and decryption
 
 ``` java
 File rawUnencryptedFile = new File("some-file.bin");
