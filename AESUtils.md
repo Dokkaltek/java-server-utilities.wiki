@@ -208,3 +208,32 @@ GCMParameterSpec iv = AESUtils.generateIvForGCM();
 byte[] encryptedBytes = AESUtils.encryptBytesToAESWithAlgorithm("AES/GCM/NoPadding", sampleBytes, key, iv);
 byte[] decryptedBytes = AESUtils.decryptAESBytesWithAlgorithm("AES/GCM/NoPadding", encryptedBytes, key, iv);
 ```
+
+### Objects
+
+``` java
+SecretKey key = generateAESKey(AESKeyBits.KEY_256);
+IvParameterSpec iv = AESUtils.generateIv();
+SamplePojo sampleEntry = new SamplePojo();
+sampleEntry.setName("test");
+
+// Encrypt the object into a SealedObject and decrypt it after
+SealedObject encryptedObj = AESUtils.encryptObjectToAESWithAlgorithm("AES/CBC/PKCS5PADDING", sampleEntry, key, iv);
+SamplePojo decryptedObject = AESUtils.decryptAESObjectWithAlgorithm("AES/CBC/PKCS5PADDING", encryptedObj, key, iv);
+```
+
+### Files
+
+``` java
+File rawUnencryptedFile = new File("some-file.bin");
+File encryptedFile = new File("output-encrypted-file");
+SecretKey key = generateAESKey(AESKeyBits.KEY_256);
+IvParameterSpec iv = generateIv();
+
+// This encrypts the file and writes to the second file
+AESUtils.encryptFileToAESWithAlgorithm("AES/CBC/PKCS5PADDING", rawUnencryptedFile, encryptedFile, key, iv);
+
+// This reads and decrypts the file and writes to the second file
+File decryptedFile = new File("decrypted-file.bin");
+AESUtils.decryptAESFileWithAlgorithm("AES/CBC/PKCS5PADDING", encryptedFile, decryptedFile, key, iv);
+```
