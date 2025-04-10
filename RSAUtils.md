@@ -24,6 +24,30 @@ byte[] decryptedBytes = RSAUtils.decryptRSABytes(encryptedBytes, result.getPriva
 
 <br>
 
+## RSA with custom algorithm
+
+### Strings
+
+``` java
+// RSA (RSA/ECB/OAEPWithSHA-256AndMGF1Padding)
+String sampleString = "Your message here";
+KeyPair result = RSAUtils.generateRSAKeyPair(RSAKeyBits.KEY_2048);
+String encryptedMessage = RSAUtils.encryptToRSAWithAlgorithm("RSA/None/OAEPWithSHA-256AndMGF1Padding", sampleString, result.getPublic());
+String decryptedMessage = RSAUtils.decryptRSAWithAlgorithm("RSA/None/OAEPWithSHA-256AndMGF1Padding", encryptedMessage, result.getPrivate());
+```
+
+### Bytes
+
+``` java
+// RSA (RSA/ECB/OAEPWithSHA-256AndMGF1Padding)
+byte[] sampleBytes = "Your message here".getBytes(StandardCharsets.UTF_8);
+KeyPair result = RSAUtils.generateRSAKeyPair(RSAKeyBits.KEY_2048);
+byte[] encryptedBytes = RSAUtils.encryptBytesToRSAWithAlgorithm("RSA/None/OAEPWithSHA-256AndMGF1Padding", sampleBytes, result.getPublic());
+byte[] decryptedBytes = RSAUtils.decryptRSABytesWithAlgorithm("RSA/None/OAEPWithSHA-256AndMGF1Padding", encryptedBytes, result.getPrivate());
+```
+
+<br>
+
 ## Writing and reading keys to files
 
 ### Writing keys to files
