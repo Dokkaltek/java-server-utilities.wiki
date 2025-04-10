@@ -6,7 +6,12 @@ SamplePojo sampleObject = new SamplePojo();
 // Convert the object to its JSON or bytes representation
 String pojoAsString = JsonUtils.convertToJSONString(sampleObject);
 byte[] pojoAsBytes = JsonUtils.convertObjectToBytes(sampleObject);
+
+// You can also offer fallback values for string
+pojoAsString = JsonUtils.convertToJSONStringOrElse(sampleObject, pojoAsString);
 ```
+
+<br>
 
 ## Convert String or bytes into object
 
@@ -14,7 +19,12 @@ byte[] pojoAsBytes = JsonUtils.convertObjectToBytes(sampleObject);
 // Convert it back to object
 SamplePojo stringJsonAsObject = JsonUtils.parseJSON(pojoAsString, SamplePojo.class);
 SamplePojo bytesAsObject = JsonUtils.parseByteArray(pojoAsBytes, SamplePojo.class);
+
+// You can also offer a fallback value
+stringJsonAsObject = JsonUtils.parseJSONOrElse(pojoAsString, SamplePojo.class, stringJsonAsObject);
 ```
+
+<br>
 
 ## Convert objects into map
 
@@ -25,11 +35,18 @@ Map<String, Object> objectMap = JsonUtils.convertJSONToMap(pojoAsString);
 Map<String, Object> pojoMap = JsonUtils.convertObjectToMap(sampleObject);
 ```
 
+<br>
+
 ## Read values from a JSON string
 
 ``` java
 // This reads the whole json into a JsonNode, like .readTree()
 JsonNode jsonTree = JsonUtils.readJSON(pojoAsString);
+
+// You can also cast it automatically to an ArrayNode if you know that the string contains an array
+List<SamplePojo> inputList = List.of(new SamplePojo());
+String jsonArrayString = JsonUtils.convertToJSONString(inputList);
+ArrayNode jsonTree = JsonUtils.readJSONArray(jsonArrayString);
 ```
 
 <br>
