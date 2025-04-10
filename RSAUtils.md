@@ -38,8 +38,6 @@ RSAUtils.writePublicKeyToFile(result.getPrivate(), privateKey);
 
 ### Reading keys from files
 
-You can write a your keys to files:
-
 ``` java
 File publicKeyFile = new File("rsa-public.pem");
 File privateKeyFile = new File("rsa-private.pem");
