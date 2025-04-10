@@ -1,4 +1,4 @@
-## Connvert Object to string or bytes
+## Convert Object to string or bytes
 
 ``` java
 SamplePojo sampleObject = new SamplePojo();
