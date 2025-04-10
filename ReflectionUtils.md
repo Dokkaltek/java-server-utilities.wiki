@@ -40,7 +40,7 @@ staticValue = ReflectionUtils.getStaticFieldOrThrow(SamplePojo.class, "SAMPLE_ST
 
 ## Set fields
 
-You can set fields of an object:
+### Regular fields
 
 ``` java
 SamplePojo samplePojo = new SamplePojo();
@@ -55,7 +55,7 @@ ReflectionUtils.setFieldIfNewIsNotNull(samplePojo, "age", 20);
 ReflectionUtils.setFieldIfNull(samplePojo, "description", "A description");
 ```
 
-You can also set values of static variables:
+### Static fields
 
 ``` java
 // Sets the "SAMPLE_STATIC_VALUE" static field to "Guybrush"
@@ -84,6 +84,8 @@ Method method = ReflectionUtils.getMethod(SamplePojo.class, "setName", String.cl
 
 ## Invoke methods
 
+### Regular methods
+
 ``` java
 // Invoke method without arguments and get the result
 String name = ReflectionUtils.invokeMethod(SamplePojo.class, "getName");
@@ -92,9 +94,7 @@ String name = ReflectionUtils.invokeMethod(SamplePojo.class, "getName");
 ReflectionUtils.invokeMethod(emptyPojo, "setDescription", "New description");
 ```
 
-<br>
-
-## Invoke static methods
+### Static methods
 
 ``` java
 // Invoke static method without arguments and get the result
