@@ -69,21 +69,6 @@ ValidationUtils.validateDateFormatWithEx(url);
 
 <br>
 
-## Validate date
-
-``` java
-String date = "2020-10-01";
-String format = "yyyy-MM-dd";
-
-// Validates that a given string is a valid date in the given format
-boolean isValidDate = ValidationUtils.validateDateFormat(date, format);
-
-// Validates that a given string is a valid date in the given format, otherwise throws an exception
-ValidationUtils.validateDateFormatWithEx(date, format);
-```
-
-<br>
-
 ## Validate email
 
 ``` java
