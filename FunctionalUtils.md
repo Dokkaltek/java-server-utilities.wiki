@@ -1,5 +1,7 @@
 These utilities try to make some conditionals a bit more fluent, while also allowing you to chain them more easily.
 
+The runner and supplier methods of this class return a **ReturnChain** object, which is a helper class that allows you to chain calls with conditions.
+
 ## If null
 
 ### Return value
