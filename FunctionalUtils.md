@@ -37,6 +37,13 @@ FunctionalUtils.ifNullThenRun(someResult, () -> auditEmptyResult());
 List<String> newInput = FunctionalUtils.ifNullThenSupply(someResult, () -> List.of("fallback-result"));
 ```
 
+### Apply a mapping operation
+
+``` java
+// Apply a mapping operation when the input is not null
+String stringRepresentation = FunctionalUtils.ifNotNullThenApply(samplePojo, value -> value.toString()));
+```
+
 <br>
 
 ## If blank or null
@@ -74,6 +81,13 @@ FunctionalUtils.ifBlankOrNullThenRun(someString, () -> auditEmptyInput());
 List<String> newInput = FunctionalUtils.ifBlankOrNullThenSupply(someString, () -> List.of("new-supplied-value"));
 ```
 
+### Apply a mapping operation
+
+``` java
+// Apply a mapping operation when the input is not blank or null
+SamplePojo samplePojo = FunctionalUtils.ifNotBlankOrNullThenApply("someValue", value -> new SamplePojo(value)));
+```
+
 <br>
 
 ## If empty or null
@@ -106,6 +120,13 @@ FunctionalUtils.ifEmptyOrNullThenRun(inputList, () -> auditEmptyList());
 ``` java
 // Supply a new value with a method when the input is empty or null
 List<String> newInput = FunctionalUtils.ifEmptyOrNullThenSupply(inputList, () -> List.of("new-supplied-value"));
+```
+
+### Apply a mapping operation
+
+``` java
+// Apply a mapping operation when the input is not empty or null
+int collectionSize = FunctionalUtils.ifNotBlankOrNullThenApply(List.of(samplePojo), value -> value.size()));
 ```
 
 <br>
