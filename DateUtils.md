@@ -155,6 +155,52 @@ String formattedInstant = DateUtils.formatToISOInstant(localDate, ZoneOffset.of(
 
 <br>
 
+## LocalDate
+
+### Parse date
+
+``` java
+String date = "2025-08-04";
+LocalDate localDate = DateUtils.parseLocalDate(date);
+```
+
+### Format date
+
+``` java
+LocalDate localDate = LocalDate.of(2025, 8, 4);
+
+// This would output 2025-08-04
+String formattedDate = DateUtils.formatToISODate(localDate);
+```
+
+<br>
+
+## LocalTime
+
+### Parse time
+
+``` java
+String date = "05:20:11";
+LocalTime localTime = DateUtils.parseLocalTime(date);
+
+date = "05:20";
+localTime = DateUtils.parseLocalTime(date);
+```
+
+### Format time
+
+``` java
+LocalTime localTime = LocalTime.of(5, 20, 11);
+
+// This would output 05:20:11
+String formattedDate = DateUtils.formatToISODate(localDate);
+
+// This would output 05:20
+formattedDate = DateUtils.formatToHourAndMinute(localDate);
+```
+
+<br>
+
 ## OffsetDateTime
 
 ### Parse date
@@ -165,22 +211,22 @@ OffsetDateTime offsetDate = DateUtils.parseOffsetDateTime(date);
 
 // You can also parse other date formats
 date = "2025-08-04T04:20:11+0100";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 
 date = "2025-08-04T04:20:11Z";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 
 date = "2025-08-04T05:20:11";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 
 date = "2025-08-04 05:20:11";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 
 date = "2025-08-04 05:20";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 
 date = "2025-08-04";
-localDate = DateUtils.parseOffsetDateTime(date);
+offsetDate = DateUtils.parseOffsetDateTime(date);
 ```
 
 ### Format dates
@@ -197,3 +243,34 @@ String formattedDateTime = DateUtils.formatToDateTime(offsetDate);
 // This would output the UTC date with the OffsetDateTime object offset as 2025-08-04T04:20:11.321Z
 String formattedInstant = DateUtils.formatToISOInstant(offsetDate);
 ```
+
+<br>
+
+## OffsetTime
+
+### Parse time
+
+``` java
+String date = "04:20:11+01:00";
+OffsetTime offsetTime = DateUtils.parseOffsetTime(date);
+
+// You can also parse other date formats
+date = "04:20:11Z";
+offsetTime = DateUtils.parseOffsetTime(date);
+
+date = "05:20:11";
+offsetTime = DateUtils.parseOffsetTime(date);
+
+date = "05:20";
+offsetTime = DateUtils.parseOffsetTime(date);
+```
+
+### Format time
+
+``` java
+OffsetTime offsetTime = OffsetTime.of(LocalTime.of(5, 20, 11), ZoneOffset.of("+01:00"));
+
+// This would output 05:20:11+01:00
+String formattedDate = DateUtils.formatToISODate(offsetTime);
+```
+
