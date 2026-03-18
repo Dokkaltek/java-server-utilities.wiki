@@ -40,8 +40,15 @@ List<String> newInput = FunctionalUtils.ifNullThenSupply(someResult, () -> List.
 ### Apply a mapping operation
 
 ``` java
-// Apply a mapping operation when the input is not null
+// Apply a any operation on a given input when the input is not null (up to 5 parameters)
 String stringRepresentation = FunctionalUtils.ifNotNullThenApply(samplePojo, value -> value.toString()));
+```
+
+### Consume some input 
+
+``` java
+// Consume any value as far as the input is not null (up to 5 parameters)
+FunctionalUtils.ifNotNullThenConsume(samplePojo, value -> System.out.println(value));
 ```
 
 <br>
@@ -163,4 +170,20 @@ FunctionalUtils.ifFalseThenRun(input == null, () -> auditEmptyInput());
 // Run some void method when the condition matches
 List<String> newTrueInput = FunctionalUtils.ifTrueThenSupply(input == null, () -> List.of("new-supplied-value"));
 List<String> newFalseInput = FunctionalUtils.ifFalseThenSupply(input == null, () -> List.of("new-supplied-value"));
+```
+
+### Apply a mapping operation
+
+``` java
+// Apply a any operation on a given input when the input is not null (up to 5 parameters)
+String stringRepresentation = FunctionalUtils.ifTrueThenApply(samplePojo != null, value -> value.toString()));
+stringRepresentation = FunctionalUtils.ifFalseThenApply(samplePojo == null, value -> value.toString()));
+```
+
+### Consume some input 
+
+``` java
+// Consume any value as far as the input is not null (up to 5 parameters)
+FunctionalUtils.ifTrueThenConsume(samplePojo != null, value -> System.out.println(value));
+FunctionalUtils.ifFalseThenConsume(samplePojo == null, value -> System.out.println(value));
 ```
