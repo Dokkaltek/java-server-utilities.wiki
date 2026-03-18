@@ -13,6 +13,19 @@ Pretty much the same as Duo but for 3 objects instead of 2.
 
 <br>
 
+## Timer
+This class aims to be used as a simple benchmarking object.
+You can perform the following methods:
+
+- `start()` -> Start the timer.
+- `stop()` -> Stops the timer and returns the result.
+- `get()` -> Returns the current result.
+- `reset()` -> Resets the timer to be able to be used again.
+- `suspend()` -> Pauses the timer if not paused already.
+- `resume()` -> Continues the timer if it was paused.
+
+<br>
+
 ## WrapperList
 
 This is a wrapper over an ArrayList that has some syntax sugar methods, like:
@@ -24,9 +37,7 @@ This is a wrapper over an ArrayList that has some syntax sugar methods, like:
 - `removeFirst(T)` -> Removes the first element of the list.
 - `removeLast(T)` -> Removes the last element of the list.
 - `filter(Predicate)` -> Keeps the elements that match a predicate.
-- `findFirstMatch(Predicate)` -> Finds the first element that matches the predicate.
 - `map(Function)` -> Uses an iterator to map the elements of the list.
-- `mapToStream(Function>` -> Performs the mapping and returns a Stream.
 - `reduce(BinaryOperator<T>)` -> Reduces the entries to one using the Streams API.
 
 You also have a few constructors, but also convenience ones like:
