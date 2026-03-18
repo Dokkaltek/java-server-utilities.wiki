@@ -2,6 +2,8 @@
 
 With this class you can calculate the time in milliseconds that a code block spent executing. It is not intended as a full-featured benchmarking class, but as a simple way of checking the time that code blocks take.
 
+<br>
+
 ## Time Runnables and Suppliers
 
 You can time code blocks using the time method.
@@ -28,6 +30,8 @@ String result = TimerUtils.time(() -> myCustomMethodWithReturnValue(), timer -> 
 System.out.println("The result of the method was: " + result);
 ```
 
+<br>
+
 ## Time consumers
 
 You can also time code blocks that use a consumer:
@@ -43,6 +47,8 @@ The method allows up to 5 parameters to be passed to the consumer, as well as pa
 long timeSpent = TimerUtils.timeConsumer("test", "test2", (String input, String input2) -> doSomethingWithTestStrings(input, input2), 
   timer -> System.out.println("The method took: " + timer));
 ```
+
+<br>
 
 ## Time functions
 
